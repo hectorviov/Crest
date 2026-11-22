@@ -6,7 +6,7 @@ import { WireReader, WireWriter } from "./wire";
 import { type PluralForms, TextFormat } from "./TextFormat";
 
 /** SHA-256 of the canonical contract schema, which the core refuses any other than. */
-export const fingerprint = Uint8Array.of(0xf5, 0x1a, 0xec, 0xed, 0x0c, 0x84, 0xbc, 0xe0, 0x48, 0x2f, 0x04, 0x92, 0x3c, 0x9c, 0x25, 0xd1, 0xf5, 0xc8, 0x9b, 0x54, 0xd1, 0xee, 0x97, 0xe9, 0x30, 0x77, 0x08, 0x3f, 0xd4, 0xd0, 0x5e, 0x1f);
+export const fingerprint = Uint8Array.of(0x7c, 0xac, 0x02, 0x5a, 0xe4, 0x31, 0xfb, 0xcc, 0xec, 0x8f, 0x1d, 0x93, 0x41, 0x9b, 0xbf, 0x57, 0xcd, 0xad, 0xf7, 0x9a, 0x5e, 0xf7, 0xbe, 0x7c, 0xfa, 0x01, 0xa0, 0x5f, 0xb4, 0xbf, 0xb2, 0x29);
 /** SHA-256 of the engine contract alone, which an engine binding registers with. */
 export const engineFingerprint = Uint8Array.of(0x38, 0xa5, 0xc2, 0xb6, 0xbf, 0x99, 0xe1, 0x55, 0xe5, 0x43, 0x9a, 0xc5, 0xda, 0xd9, 0x8c, 0x18, 0x1d, 0x74, 0x0f, 0x51, 0x53, 0xc2, 0xf5, 0x2e, 0x09, 0x1b, 0xce, 0x24, 0x0f, 0x30, 0x76, 0xd0);
 
@@ -6403,23 +6403,24 @@ export interface PaletteRowKind {
     readonly action: string | null;
     readonly label: string;
     readonly isPrimary: boolean;
+    readonly tabFillsField: boolean;
 }
 
-const PaletteRowKind_OpenAddress: PaletteRowKind = Object.freeze({ tag: 0, name: "openAddress", symbol: "globe", action: null, label: "Website", isPrimary: true });
-const PaletteRowKind_Search: PaletteRowKind = Object.freeze({ tag: 1, name: "search", symbol: "magnifyingglass", action: null, label: "Search", isPrimary: true });
-const PaletteRowKind_SearchSuggestion: PaletteRowKind = Object.freeze({ tag: 2, name: "searchSuggestion", symbol: "magnifyingglass", action: "Search", label: "Suggestion", isPrimary: false });
-const PaletteRowKind_Tab: PaletteRowKind = Object.freeze({ tag: 3, name: "tab", symbol: "rectangle.stack.fill", action: "Switch to Tab", label: "Open Tab", isPrimary: false });
-const PaletteRowKind_PinnedTab: PaletteRowKind = Object.freeze({ tag: 4, name: "pinnedTab", symbol: "pin.fill", action: "Switch to Tab", label: "Pinned", isPrimary: false });
-const PaletteRowKind_SavedTab: PaletteRowKind = Object.freeze({ tag: 5, name: "savedTab", symbol: "bookmark.fill", action: "Switch to Tab", label: "Saved", isPrimary: false });
-const PaletteRowKind_Folder: PaletteRowKind = Object.freeze({ tag: 6, name: "folder", symbol: "folder", action: "Open First Tab", label: "Folder", isPrimary: false });
-const PaletteRowKind_Command: PaletteRowKind = Object.freeze({ tag: 7, name: "command", symbol: "command", action: null, label: "Action", isPrimary: false });
-const PaletteRowKind_History: PaletteRowKind = Object.freeze({ tag: 8, name: "history", symbol: "clock", action: "Open", label: "History", isPrimary: false });
-const PaletteRowKind_Space: PaletteRowKind = Object.freeze({ tag: 9, name: "space", symbol: "square.stack", action: "Switch to Space", label: "Space", isPrimary: false });
-const PaletteRowKind_ArchivedTab: PaletteRowKind = Object.freeze({ tag: 10, name: "archivedTab", symbol: "archivebox", action: "Reopen", label: "Archived", isPrimary: false });
-const PaletteRowKind_SettingsPage: PaletteRowKind = Object.freeze({ tag: 11, name: "settingsPage", symbol: "gearshape", action: "Open Settings", label: "Settings", isPrimary: false });
-const PaletteRowKind_Calculation: PaletteRowKind = Object.freeze({ tag: 12, name: "calculation", symbol: "equal", action: "Copy", label: "Calculator", isPrimary: true });
-const PaletteRowKind_PasteAndGo: PaletteRowKind = Object.freeze({ tag: 13, name: "pasteAndGo", symbol: "doc.on.clipboard", action: null, label: "Clipboard", isPrimary: true });
-const PaletteRowKind_Scope: PaletteRowKind = Object.freeze({ tag: 14, name: "scope", symbol: "line.3.horizontal.decrease", action: "Search", label: "Scope", isPrimary: false });
+const PaletteRowKind_OpenAddress: PaletteRowKind = Object.freeze({ tag: 0, name: "openAddress", symbol: "globe", action: null, label: "Website", isPrimary: true, tabFillsField: false });
+const PaletteRowKind_Search: PaletteRowKind = Object.freeze({ tag: 1, name: "search", symbol: "magnifyingglass", action: null, label: "Search", isPrimary: true, tabFillsField: false });
+const PaletteRowKind_SearchSuggestion: PaletteRowKind = Object.freeze({ tag: 2, name: "searchSuggestion", symbol: "magnifyingglass", action: "Search", label: "Suggestion", isPrimary: false, tabFillsField: false });
+const PaletteRowKind_Tab: PaletteRowKind = Object.freeze({ tag: 3, name: "tab", symbol: "rectangle.stack.fill", action: "Switch to Tab", label: "Open Tab", isPrimary: false, tabFillsField: false });
+const PaletteRowKind_PinnedTab: PaletteRowKind = Object.freeze({ tag: 4, name: "pinnedTab", symbol: "pin.fill", action: "Switch to Tab", label: "Pinned", isPrimary: false, tabFillsField: false });
+const PaletteRowKind_SavedTab: PaletteRowKind = Object.freeze({ tag: 5, name: "savedTab", symbol: "bookmark.fill", action: "Switch to Tab", label: "Saved", isPrimary: false, tabFillsField: false });
+const PaletteRowKind_Folder: PaletteRowKind = Object.freeze({ tag: 6, name: "folder", symbol: "folder", action: "Open First Tab", label: "Folder", isPrimary: false, tabFillsField: false });
+const PaletteRowKind_Command: PaletteRowKind = Object.freeze({ tag: 7, name: "command", symbol: "command", action: null, label: "Action", isPrimary: false, tabFillsField: false });
+const PaletteRowKind_History: PaletteRowKind = Object.freeze({ tag: 8, name: "history", symbol: "clock", action: "Open", label: "History", isPrimary: false, tabFillsField: true });
+const PaletteRowKind_Space: PaletteRowKind = Object.freeze({ tag: 9, name: "space", symbol: "square.stack", action: "Switch to Space", label: "Space", isPrimary: false, tabFillsField: false });
+const PaletteRowKind_ArchivedTab: PaletteRowKind = Object.freeze({ tag: 10, name: "archivedTab", symbol: "archivebox", action: "Reopen", label: "Archived", isPrimary: false, tabFillsField: false });
+const PaletteRowKind_SettingsPage: PaletteRowKind = Object.freeze({ tag: 11, name: "settingsPage", symbol: "gearshape", action: "Open Settings", label: "Settings", isPrimary: false, tabFillsField: false });
+const PaletteRowKind_Calculation: PaletteRowKind = Object.freeze({ tag: 12, name: "calculation", symbol: "equal", action: "Copy", label: "Calculator", isPrimary: true, tabFillsField: false });
+const PaletteRowKind_PasteAndGo: PaletteRowKind = Object.freeze({ tag: 13, name: "pasteAndGo", symbol: "doc.on.clipboard", action: null, label: "Clipboard", isPrimary: true, tabFillsField: false });
+const PaletteRowKind_Scope: PaletteRowKind = Object.freeze({ tag: 14, name: "scope", symbol: "line.3.horizontal.decrease", action: "Search", label: "Scope", isPrimary: false, tabFillsField: false });
 export const PaletteRowKind = Object.freeze({
     openAddress: PaletteRowKind_OpenAddress,
     search: PaletteRowKind_Search,

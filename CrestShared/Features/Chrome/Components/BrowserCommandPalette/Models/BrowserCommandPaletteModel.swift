@@ -281,8 +281,9 @@ final class BrowserCommandPaletteModel {
 
     /// Tab: enters the search provider whose shortcut the text is, else
     /// accepts the completion the field shows, else enters the provider or
-    /// scope the text names, else moves to the next row. It never moves focus
-    /// out of the field.
+    /// scope the text names, else puts the selected history row's address in
+    /// the field, else moves to the next row. It never moves focus out of the
+    /// field.
     func pressTab() {
         waitForAnswer { [weak self] in
             guard let self, let tabMove else { return }
@@ -719,7 +720,20 @@ extension BrowserCommandPaletteModel: PaletteMovePerformer {
     }
 
     func paletteNextMove(_ value: PaletteNextMove) {
+        guard !fillFieldFromSelectedRow() else { return }
         moveSelection(by: 1)
+    }
+
+    /// Puts the address of the selected row in the field, to edit or open
+    /// with Return, when Tab fills the field for its kind, and answers
+    /// whether it did. A row whose address the field already holds is left
+    /// for Tab to step past.
+    private func fillFieldFromSelectedRow() -> Bool {
+        guard isCurrent, items.indices.contains(selectedResultIndex) else { return false }
+        let row = items[selectedResultIndex].row
+        guard row.kind.tabFillsField, let address = row.address, address != query else { return false }
+        narrowed(keeping: address)
+        return true
     }
 
     func paletteProviderMove(_ value: PaletteProviderMove) {
