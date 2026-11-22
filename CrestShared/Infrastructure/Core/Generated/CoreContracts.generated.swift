@@ -32416,6 +32416,7 @@ struct PaletteRowKind: Hashable, Sendable {
     var action: LocalizedStringResource? { facts.action }
     var label: LocalizedStringResource { facts.label }
     var isPrimary: Bool { facts.isPrimary }
+    var tabFillsField: Bool { facts.tabFillsField }
     private let facts: Facts
 
     private init(
@@ -32424,10 +32425,18 @@ struct PaletteRowKind: Hashable, Sendable {
         symbol: String,
         action: LocalizedStringResource?,
         label: LocalizedStringResource,
-        isPrimary: Bool
+        isPrimary: Bool,
+        tabFillsField: Bool
     ) {
         self.tag = tag
-        facts = Facts(name: name, symbol: symbol, action: action, label: label, isPrimary: isPrimary)
+        facts = Facts(
+            name: name,
+            symbol: symbol,
+            action: action,
+            label: label,
+            isPrimary: isPrimary,
+            tabFillsField: tabFillsField
+        )
     }
 
     static let openAddress = PaletteRowKind(
@@ -32436,7 +32445,8 @@ struct PaletteRowKind: Hashable, Sendable {
         symbol: "globe",
         action: nil,
         label: LocalizedStringResource("Website"),
-        isPrimary: true
+        isPrimary: true,
+        tabFillsField: false
     )
     static let search = PaletteRowKind(
         tag: 1,
@@ -32444,7 +32454,8 @@ struct PaletteRowKind: Hashable, Sendable {
         symbol: "magnifyingglass",
         action: nil,
         label: LocalizedStringResource("Search"),
-        isPrimary: true
+        isPrimary: true,
+        tabFillsField: false
     )
     static let searchSuggestion = PaletteRowKind(
         tag: 2,
@@ -32452,7 +32463,8 @@ struct PaletteRowKind: Hashable, Sendable {
         symbol: "magnifyingglass",
         action: LocalizedStringResource("Search"),
         label: LocalizedStringResource("Suggestion"),
-        isPrimary: false
+        isPrimary: false,
+        tabFillsField: false
     )
     static let tab = PaletteRowKind(
         tag: 3,
@@ -32460,7 +32472,8 @@ struct PaletteRowKind: Hashable, Sendable {
         symbol: "rectangle.stack.fill",
         action: LocalizedStringResource("Switch to Tab"),
         label: LocalizedStringResource("Open Tab"),
-        isPrimary: false
+        isPrimary: false,
+        tabFillsField: false
     )
     static let pinnedTab = PaletteRowKind(
         tag: 4,
@@ -32468,7 +32481,8 @@ struct PaletteRowKind: Hashable, Sendable {
         symbol: "pin.fill",
         action: LocalizedStringResource("Switch to Tab"),
         label: LocalizedStringResource("Pinned"),
-        isPrimary: false
+        isPrimary: false,
+        tabFillsField: false
     )
     static let savedTab = PaletteRowKind(
         tag: 5,
@@ -32476,7 +32490,8 @@ struct PaletteRowKind: Hashable, Sendable {
         symbol: "bookmark.fill",
         action: LocalizedStringResource("Switch to Tab"),
         label: LocalizedStringResource("Saved"),
-        isPrimary: false
+        isPrimary: false,
+        tabFillsField: false
     )
     static let folder = PaletteRowKind(
         tag: 6,
@@ -32484,7 +32499,8 @@ struct PaletteRowKind: Hashable, Sendable {
         symbol: "folder",
         action: LocalizedStringResource("Open First Tab"),
         label: LocalizedStringResource("Folder"),
-        isPrimary: false
+        isPrimary: false,
+        tabFillsField: false
     )
     static let command = PaletteRowKind(
         tag: 7,
@@ -32492,7 +32508,8 @@ struct PaletteRowKind: Hashable, Sendable {
         symbol: "command",
         action: nil,
         label: LocalizedStringResource("Action"),
-        isPrimary: false
+        isPrimary: false,
+        tabFillsField: false
     )
     static let history = PaletteRowKind(
         tag: 8,
@@ -32500,7 +32517,8 @@ struct PaletteRowKind: Hashable, Sendable {
         symbol: "clock",
         action: LocalizedStringResource("Open"),
         label: LocalizedStringResource("History"),
-        isPrimary: false
+        isPrimary: false,
+        tabFillsField: true
     )
     static let space = PaletteRowKind(
         tag: 9,
@@ -32508,7 +32526,8 @@ struct PaletteRowKind: Hashable, Sendable {
         symbol: "square.stack",
         action: LocalizedStringResource("Switch to Space"),
         label: LocalizedStringResource("Space"),
-        isPrimary: false
+        isPrimary: false,
+        tabFillsField: false
     )
     static let archivedTab = PaletteRowKind(
         tag: 10,
@@ -32516,7 +32535,8 @@ struct PaletteRowKind: Hashable, Sendable {
         symbol: "archivebox",
         action: LocalizedStringResource("Reopen"),
         label: LocalizedStringResource("Archived"),
-        isPrimary: false
+        isPrimary: false,
+        tabFillsField: false
     )
     static let settingsPage = PaletteRowKind(
         tag: 11,
@@ -32524,7 +32544,8 @@ struct PaletteRowKind: Hashable, Sendable {
         symbol: "gearshape",
         action: LocalizedStringResource("Open Settings"),
         label: LocalizedStringResource("Settings"),
-        isPrimary: false
+        isPrimary: false,
+        tabFillsField: false
     )
     static let calculation = PaletteRowKind(
         tag: 12,
@@ -32532,7 +32553,8 @@ struct PaletteRowKind: Hashable, Sendable {
         symbol: "equal",
         action: LocalizedStringResource("Copy"),
         label: LocalizedStringResource("Calculator"),
-        isPrimary: true
+        isPrimary: true,
+        tabFillsField: false
     )
     static let pasteAndGo = PaletteRowKind(
         tag: 13,
@@ -32540,7 +32562,8 @@ struct PaletteRowKind: Hashable, Sendable {
         symbol: "doc.on.clipboard",
         action: nil,
         label: LocalizedStringResource("Clipboard"),
-        isPrimary: true
+        isPrimary: true,
+        tabFillsField: false
     )
     static let scope = PaletteRowKind(
         tag: 14,
@@ -32548,7 +32571,8 @@ struct PaletteRowKind: Hashable, Sendable {
         symbol: "line.3.horizontal.decrease",
         action: LocalizedStringResource("Search"),
         label: LocalizedStringResource("Scope"),
-        isPrimary: false
+        isPrimary: false,
+        tabFillsField: false
     )
 
     static let all: [PaletteRowKind] = [
@@ -32587,19 +32611,22 @@ struct PaletteRowKind: Hashable, Sendable {
         let action: LocalizedStringResource?
         let label: LocalizedStringResource
         let isPrimary: Bool
+        let tabFillsField: Bool
 
         init(
             name: String,
             symbol: String,
             action: LocalizedStringResource?,
             label: LocalizedStringResource,
-            isPrimary: Bool
+            isPrimary: Bool,
+            tabFillsField: Bool
         ) {
             self.name = name
             self.symbol = symbol
             self.action = action
             self.label = label
             self.isPrimary = isPrimary
+            self.tabFillsField = tabFillsField
         }
     }
 }

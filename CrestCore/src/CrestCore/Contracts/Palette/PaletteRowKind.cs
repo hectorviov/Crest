@@ -93,6 +93,11 @@ public sealed class PaletteRowKind {
     /// Space's history as well as what the palette learned about it.
     internal bool ForgetsFromHistory { get; }
 
+    /// Tab puts the address of a selected row of this kind in the field, to
+    /// edit before opening it, instead of moving to the next row: a page the
+    /// palette offers from history.
+    public bool TabFillsField => ForgetsFromHistory;
+
     /// Where a row of this kind leads, as the palette remembers a pick, given
     /// how to read a tab's address; null for a row it never learns, such as a
     /// search.
