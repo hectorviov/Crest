@@ -84,6 +84,7 @@ struct BrowserSplitColumnsView<Member: Identifiable, Content: View, Panel: View>
     @ViewBuilder let panelContent: Panel
 
     @Environment(\.browserWindowCornerRadius) private var windowCornerRadius
+    @Environment(\.browserWindowIsFullScreen) private var isWindowFullScreen
     @Environment(\.browserSplitUsesBorderlessFrame) private var borderless
     @Environment(\.browserSplitInterCardGap) private var interCardGap
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -94,7 +95,9 @@ struct BrowserSplitColumnsView<Member: Identifiable, Content: View, Panel: View>
     /// What glides the page instead, where its host moves it outside SwiftUI.
     @Environment(\.browserPageTopGlide) private var topGlide
 
-    private var appearance: BrowserChromeAppearance { .device(windowCornerRadius: windowCornerRadius) }
+    private var appearance: BrowserChromeAppearance {
+        .device(windowCornerRadius: windowCornerRadius, isFullScreen: isWindowFullScreen)
+    }
 
     var body: some View {
         let cards = cardIdentities.cards(for: members.map(\.id))

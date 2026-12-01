@@ -23,6 +23,12 @@ public sealed class AppearanceSwitch {
         isOn: appearance => appearance.RevealsSidebarOnSpaceShortcut,
         setting: (appearance, on) => appearance with { RevealsSidebarOnSpaceShortcut = on });
 
+    /// A full-screen window frames its pages with the window's border rather
+    /// than its own.
+    public static readonly AppearanceSwitch FullScreenMatchesWindowBorder = new(name: "fullScreenMatchesWindowBorder",
+        standard: true, isOn: appearance => appearance.FullScreenMatchesWindowBorder,
+        setting: (appearance, on) => appearance with { FullScreenMatchesWindowBorder = on });
+
     /// Pages slide when a window switches Spaces; off, they fade.
     public static readonly AppearanceSwitch AnimatesSpacePages = new(name: "animatesSpacePages", standard: true,
         isOn: appearance => appearance.AnimatesSpacePages, setting: (appearance, on) => appearance with { AnimatesSpacePages = on });
@@ -172,7 +178,7 @@ public sealed class AppearanceSwitch {
         PreviewsFoldersOnHover, OutlinesSelectedTabs, TintsSelectedPins, UsesWebsitePinColor, DimsUnloadedTabs, ShowsAudioVisualizer,
         UsesAccentWhenEditing, AnimatesIntoCommandPalette, TintsPaletteWithSpaceAccent, ShowsCopyUrlButton, FoldersAlwaysVisible,
         FoldersShowTabCounts, FoldersShowBorders, FoldersIconOnly, FoldersTintTitle, GroupsAlwaysVisible, GroupsShowTabCounts,
-        GroupsShowBorders, GroupsTintTitle, AnimatesTabSelection, CompactSplits
+        GroupsShowBorders, GroupsTintTitle, AnimatesTabSelection, CompactSplits, FullScreenMatchesWindowBorder
     ];
 
     #endregion

@@ -14,6 +14,7 @@ import SwiftUI
 /// the device edges and there is no frame left to draw.
 struct BrowserRootDetailSurface<Content: View>: View {
     @Environment(\.browserWindowCornerRadius) private var windowCornerRadius
+    @Environment(\.browserWindowIsFullScreen) private var isWindowFullScreen
     @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let adjoinsLeadingSidebar: Bool
@@ -37,7 +38,9 @@ struct BrowserRootDetailSurface<Content: View>: View {
     /// What glides the page instead, where its host moves it outside SwiftUI.
     @Environment(\.browserPageTopGlide) private var topGlide
 
-    private var appearance: BrowserChromeAppearance { .device(windowCornerRadius: windowCornerRadius) }
+    private var appearance: BrowserChromeAppearance {
+        .device(windowCornerRadius: windowCornerRadius, isFullScreen: isWindowFullScreen)
+    }
 
     var body: some View {
         let insets =

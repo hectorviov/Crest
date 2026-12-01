@@ -25,7 +25,8 @@ public sealed partial class BrowserContractsTests {
             (SettingsSection.Window, [
                 SettingsItem.FollowsSpaceAccent, SettingsItem.AppearanceMode, SettingsItem.AnimatesSpacePages,
                 SettingsItem.AnimatesTabSelection, SettingsItem.SidebarRevealDelay, SettingsItem.SidebarSlideLength,
-                SettingsItem.RevealsSidebarInFullScreen, SettingsItem.RevealsSidebarOnSpaceShortcut
+                SettingsItem.RevealsSidebarInFullScreen, SettingsItem.RevealsSidebarOnSpaceShortcut,
+                SettingsItem.FullScreenMatchesWindowBorder, SettingsItem.FullScreenBorderWidth
             ]),
             // The layout editor holds the spacing and the corners.
             (SettingsSection.TabsAndPins, [

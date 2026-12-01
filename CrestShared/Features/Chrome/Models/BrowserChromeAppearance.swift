@@ -33,14 +33,15 @@ struct BrowserChromeAppearance: Equatable {
     }
 
     /// The device's choices in a window whose corners have
-    /// `windowCornerRadius`. Building it in a view's body tracks the border
-    /// width and the sidebar side, as a page frame should.
+    /// `windowCornerRadius`, and which is in full screen when `isFullScreen`.
+    /// Building it in a view's body tracks the border width and the sidebar
+    /// side, as a page frame should.
     @MainActor
     static func device(
-        _ store: BrowserDeviceAppearanceStore = .shared, windowCornerRadius: CGFloat?
+        _ store: BrowserDeviceAppearanceStore = .shared, windowCornerRadius: CGFloat?, isFullScreen: Bool = false
     ) -> Self {
         Self(
-            sidebarOnRight: store.sidebarOnRight, borderWidth: store.windowBorderWidth,
+            sidebarOnRight: store.sidebarOnRight, borderWidth: store.borderWidth(inFullScreen: isFullScreen),
             windowCornerRadius: windowCornerRadius)
     }
 
@@ -118,6 +119,8 @@ enum BrowserChromeAppearancePreference {
     static let sidebarOnRightKey = "crest.appearance.sidebar-on-right"
     static let addressBarPlacementKey = "crest.appearance.address-bar-placement"
     static let borderWidthKey = "crest.appearance.window-border-width"
+    static let fullScreenMatchesBorderKey = "crest.appearance.fullscreen-matches-window-border"
+    static let fullScreenBorderWidthKey = "crest.appearance.fullscreen-border-width"
     static let borderlessKey = "crest.appearance.borderless"
     static let defaults = defaults(for: .current)
 
@@ -137,4 +140,8 @@ extension EnvironmentValues {
     /// them share. Nil where the window shows none: in full screen, until the
     /// window has laid them out, and off the Mac.
     @Entry var browserWindowControlsCenterY: CGFloat? = nil
+
+    /// Whether the window a view is in is in full screen, where its pages take
+    /// the full-screen border. Only the Mac's windows go full screen.
+    @Entry var browserWindowIsFullScreen = false
 }
