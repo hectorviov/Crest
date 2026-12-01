@@ -24,7 +24,8 @@ public sealed partial class BrowserContractsTests {
             (SettingsSection.Window, [
                 SettingsItem.SidebarOnRight, SettingsItem.FollowsSpaceAccent, SettingsItem.AppearanceMode, SettingsItem.AnimatesSpacePages,
                 SettingsItem.SidebarRevealDelay, SettingsItem.SidebarSlideLength, SettingsItem.RevealsSidebarInFullScreen,
-                SettingsItem.RevealsSidebarOnSpaceShortcut
+                SettingsItem.RevealsSidebarOnSpaceShortcut, SettingsItem.FullScreenMatchesWindowBorder,
+                SettingsItem.FullScreenBorderWidth
             ]),
             (SettingsSection.TabsAndPins, [
                 SettingsItem.CornerRadius, SettingsItem.TabSize, SettingsItem.SidebarSpacing, SettingsItem.PinLayout,

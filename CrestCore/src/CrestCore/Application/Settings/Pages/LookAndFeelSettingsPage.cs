@@ -77,7 +77,12 @@ internal sealed class LookAndFeelSettingsPage() : SettingsPageDescription(Sectio
             Switch(SettingsItem.RevealsSidebarInFullScreen, AppearanceSwitch.RevealsSidebarInFullScreen,
                 offered: context => context.Platform.Appearance.OffersDesktopWindowChoices),
             Switch(SettingsItem.RevealsSidebarOnSpaceShortcut, AppearanceSwitch.RevealsSidebarOnSpaceShortcut,
-                offered: context => context.Platform.Sidebar.RevealsOnSpaceShortcut)
+                offered: context => context.Platform.Sidebar.RevealsOnSpaceShortcut),
+            Switch(SettingsItem.FullScreenMatchesWindowBorder, AppearanceSwitch.FullScreenMatchesWindowBorder,
+                offered: context => context.Platform.Appearance.DrawsFullScreenBorder),
+            new NumberRowDescription(SettingsItem.FullScreenBorderWidth, AppearanceNumber.FullScreenBorderWidth,
+                SettingsReadout.PointsOrBorderless, offered: context => context.Platform.Appearance.DrawsFullScreenBorder,
+                enabled: context => !context.Appearance.FullScreenMatchesWindowBorder)
         ], offersReset: true),
         new(SettingsSection.TabsAndPins, [
             CornerRadiusPresets(),
