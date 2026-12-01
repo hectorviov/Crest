@@ -15,11 +15,11 @@ public sealed class LookAndFeelGroup {
     public static readonly LookAndFeelGroup Window = new(name: "window",
         numbers: [
             AppearanceNumber.WindowBorderWidth, AppearanceNumber.DarkSpaceDimming, AppearanceNumber.SidebarRevealWidth,
-            AppearanceNumber.SidebarRevealDelay, AppearanceNumber.SidebarSlideLength
+            AppearanceNumber.SidebarRevealDelay, AppearanceNumber.SidebarSlideLength, AppearanceNumber.FullScreenBorderWidth
         ],
         switches: [
             AppearanceSwitch.SidebarOnRight, AppearanceSwitch.AnimatesSpacePages, AppearanceSwitch.RevealsSidebarInFullScreen,
-            AppearanceSwitch.RevealsSidebarOnSpaceShortcut
+            AppearanceSwitch.RevealsSidebarOnSpaceShortcut, AppearanceSwitch.FullScreenMatchesWindowBorder
         ],
         choices: (appearance, standard) => AppearanceColor.All.Aggregate(
             appearance with { Mode = standard.Mode, SurfaceMaterial = standard.SurfaceMaterial, SurfaceTone = standard.SurfaceTone },

@@ -6205,6 +6205,8 @@ struct DeviceAppearance: Equatable, Sendable {
         sidebarSlideLength: 160,
         revealsSidebarInFullScreen: false,
         revealsSidebarOnSpaceShortcut: false,
+        fullScreenMatchesWindowBorder: true,
+        fullScreenBorderWidth: 0,
         animatesSpacePages: true,
         cornerRadius: 10,
         tabSize: 1,
@@ -6275,6 +6277,8 @@ struct DeviceAppearance: Equatable, Sendable {
     let sidebarSlideLength: Double
     let revealsSidebarInFullScreen: Bool
     let revealsSidebarOnSpaceShortcut: Bool
+    let fullScreenMatchesWindowBorder: Bool
+    let fullScreenBorderWidth: Double
     let animatesSpacePages: Bool
     let cornerRadius: Double
     let tabSize: Double
@@ -6318,6 +6322,8 @@ struct DeviceAppearance: Equatable, Sendable {
         var sidebarSlideLength: Double
         var revealsSidebarInFullScreen: Bool
         var revealsSidebarOnSpaceShortcut: Bool
+        var fullScreenMatchesWindowBorder: Bool
+        var fullScreenBorderWidth: Double
         var animatesSpacePages: Bool
         var cornerRadius: Double
         var tabSize: Double
@@ -6357,6 +6363,8 @@ struct DeviceAppearance: Equatable, Sendable {
             sidebarSlideLength: sidebarSlideLength,
             revealsSidebarInFullScreen: revealsSidebarInFullScreen,
             revealsSidebarOnSpaceShortcut: revealsSidebarOnSpaceShortcut,
+            fullScreenMatchesWindowBorder: fullScreenMatchesWindowBorder,
+            fullScreenBorderWidth: fullScreenBorderWidth,
             animatesSpacePages: animatesSpacePages,
             cornerRadius: cornerRadius,
             tabSize: tabSize,
@@ -15990,6 +15998,14 @@ struct AppearanceNumber: Hashable, Sendable {
         step: 0.05,
         standard: 1
     )
+    static let fullScreenBorderWidth = AppearanceNumber(
+        tag: 17,
+        name: "fullScreenBorderWidth",
+        minimum: 0,
+        maximum: 10,
+        step: nil,
+        standard: 0
+    )
 
     static let all: [AppearanceNumber] = [
         cornerRadius,
@@ -16008,7 +16024,8 @@ struct AppearanceNumber: Hashable, Sendable {
         hoverFill,
         addressFill,
         addressBorder,
-        spaceManagerOpenLength
+        spaceManagerOpenLength,
+        fullScreenBorderWidth
     ]
 
     static func named(_ name: String?) -> AppearanceNumber? {
@@ -16105,6 +16122,11 @@ struct AppearanceSwitch: Hashable, Sendable {
     static let groupsShowTabCounts = AppearanceSwitch(tag: 25, name: "groupsShowTabCounts", standard: false)
     static let groupsShowBorders = AppearanceSwitch(tag: 26, name: "groupsShowBorders", standard: false)
     static let groupsTintTitle = AppearanceSwitch(tag: 27, name: "groupsTintTitle", standard: false)
+    static let fullScreenMatchesWindowBorder = AppearanceSwitch(
+        tag: 28,
+        name: "fullScreenMatchesWindowBorder",
+        standard: true
+    )
 
     static let all: [AppearanceSwitch] = [
         sidebarOnRight,
@@ -16134,7 +16156,8 @@ struct AppearanceSwitch: Hashable, Sendable {
         groupsAlwaysVisible,
         groupsShowTabCounts,
         groupsShowBorders,
-        groupsTintTitle
+        groupsTintTitle,
+        fullScreenMatchesWindowBorder
     ]
 
     static func named(_ name: String?) -> AppearanceSwitch? {
@@ -37985,6 +38008,20 @@ struct SettingsItem: Hashable, Sendable {
         subtitle: nil,
         accessibilityIdentifier: "sidebar-widget-crest.now-playing-toggle"
     )
+    static let fullScreenMatchesWindowBorder = SettingsItem(
+        tag: 165,
+        name: "fullScreenMatchesWindowBorder",
+        title: LocalizedStringResource("Same border in full screen"),
+        subtitle: nil,
+        accessibilityIdentifier: "fullscreen-matches-window-border"
+    )
+    static let fullScreenBorderWidth = SettingsItem(
+        tag: 166,
+        name: "fullScreenBorderWidth",
+        title: LocalizedStringResource("Full-screen border"),
+        subtitle: nil,
+        accessibilityIdentifier: "fullscreen-border-width"
+    )
 
     static let all: [SettingsItem] = [
         defaultBrowser,
@@ -38151,7 +38188,9 @@ struct SettingsItem: Hashable, Sendable {
         resetSitePermissions,
         websiteData,
         clearBrowsingData,
-        showsNowPlaying
+        showsNowPlaying,
+        fullScreenMatchesWindowBorder,
+        fullScreenBorderWidth
     ]
 
     static func named(_ name: String?) -> SettingsItem? {

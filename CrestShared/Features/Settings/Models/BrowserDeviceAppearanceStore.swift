@@ -263,6 +263,7 @@ final class BrowserDeviceAppearanceStore {
     var windowBorderWidth: Double {
         didSet {
             isBorderless = BrowserChromeAppearance(borderWidth: windowBorderWidth).borderless
+            refreshFullScreenBorderless()
             saveSoon()
         }
     }
@@ -281,6 +282,26 @@ final class BrowserDeviceAppearanceStore {
     /// Whether pages run to the window's edges. A view that only asks this
     /// reads it rather than the width, so a drag across the width leaves it be.
     private(set) var isBorderless: Bool
+    /// Whether a full-screen window frames its pages as ``windowBorderWidth``
+    /// does, rather than with ``fullScreenBorderWidth``. Only the Mac's
+    /// windows go full screen.
+    var fullScreenMatchesWindowBorder: Bool {
+        didSet {
+            refreshFullScreenBorderless()
+            saveSoon()
+        }
+    }
+    /// How wide the frame around every page is in a full-screen window, in
+    /// points, once it no longer matches the window's.
+    var fullScreenBorderWidth: Double {
+        didSet {
+            refreshFullScreenBorderless()
+            saveSoon()
+        }
+    }
+    /// Whether pages run to the edges of a full-screen window, kept apart from
+    /// the widths as ``isBorderless`` is.
+    private(set) var isFullScreenBorderless: Bool
     /// Whether the sidebar stands on the window's right.
     var sidebarOnRight: Bool {
         didSet { saveSoon() }
@@ -488,6 +509,16 @@ final class BrowserDeviceAppearanceStore {
             ?? SpacePageMotionPreference.defaultValue
         revealsSidebarInFullScreen = chrome.bool(forKey: Self.fullscreenRevealKey)
         revealsSidebarOnSpaceShortcut = chrome.bool(forKey: Self.shortcutRevealKey)
+        let matchesBorder =
+            chrome.object(forKey: BrowserChromeAppearancePreference.fullScreenMatchesBorderKey) as? Bool
+            ?? BrowserLookAndFeelDefaults.fullScreenMatchesWindowBorder
+        let fullScreenWidth =
+            chrome.object(forKey: BrowserChromeAppearancePreference.fullScreenBorderWidthKey) as? Double
+            ?? BrowserLookAndFeelDefaults.fullScreenBorderWidth
+        fullScreenMatchesWindowBorder = matchesBorder
+        fullScreenBorderWidth = fullScreenWidth
+        isFullScreenBorderless =
+            BrowserChromeAppearance(borderWidth: matchesBorder ? borderWidth : fullScreenWidth).borderless
         sidebarOnRight = chrome.bool(forKey: BrowserChromeAppearancePreference.sidebarOnRightKey)
         addressBarPlacement =
             BrowserAddressBarPlacement.named(
@@ -669,7 +700,8 @@ final class BrowserDeviceAppearanceStore {
             Self.sidebarRevealWidthKey, Self.sidebarRevealDelayKey, Self.sidebarSlideDurationKey,
             Self.legacySidebarSlideDurationKey, Self.allowsFloatingSidebarKey, Self.pictureInPictureBorderKey,
             Self.pictureInPictureSquareCornersKey, Self.fullscreenRevealKey, Self.shortcutRevealKey,
-            Self.legacyBorderlessKey,
+            Self.legacyBorderlessKey, BrowserChromeAppearancePreference.fullScreenMatchesBorderKey,
+            BrowserChromeAppearancePreference.fullScreenBorderWidthKey,
         ]
         return defaultKeys.contains { defaults.object(forKey: $0) != nil }
             || chromeKeys.contains { chrome.object(forKey: $0) != nil }
@@ -685,6 +717,8 @@ final class BrowserDeviceAppearanceStore {
         seed.sidebarOnRight = sidebarOnRight
         seed.revealsSidebarInFullScreen = revealsSidebarInFullScreen
         seed.revealsSidebarOnSpaceShortcut = revealsSidebarOnSpaceShortcut
+        seed.fullScreenMatchesWindowBorder = fullScreenMatchesWindowBorder
+        seed.fullScreenBorderWidth = fullScreenBorderWidth
         seed.animatesSpacePages = animatesSpacePages
         seed.pinsFillRow = pinsFillRow
         seed.showsPictureInPictureBorder = showsPictureInPictureBorder
@@ -758,6 +792,8 @@ final class BrowserDeviceAppearanceStore {
         update(\.sidebarOnRight, appearance.sidebarOnRight)
         update(\.revealsSidebarInFullScreen, appearance.revealsSidebarInFullScreen)
         update(\.revealsSidebarOnSpaceShortcut, appearance.revealsSidebarOnSpaceShortcut)
+        update(\.fullScreenMatchesWindowBorder, appearance.fullScreenMatchesWindowBorder)
+        update(\.fullScreenBorderWidth, appearance.fullScreenBorderWidth)
         update(\.animatesSpacePages, appearance.animatesSpacePages)
         update(\.pinsFillRow, appearance.pinsFillRow)
         update(\.showsPictureInPictureBorder, appearance.showsPictureInPictureBorder)
@@ -868,6 +904,10 @@ final class BrowserDeviceAppearanceStore {
         append(\.groups.tintsTitle) { SetAppearanceSwitch(choice: .groupsTintTitle, isOn: $0) }
         append(\.darkSpaceDimming) { SetAppearanceNumber(number: .darkSpaceDimming, value: $0) }
         append(\.windowBorderWidth) { SetAppearanceNumber(number: .windowBorderWidth, value: $0) }
+        append(\.fullScreenMatchesWindowBorder) {
+            SetAppearanceSwitch(choice: .fullScreenMatchesWindowBorder, isOn: $0)
+        }
+        append(\.fullScreenBorderWidth) { SetAppearanceNumber(number: .fullScreenBorderWidth, value: $0) }
         append(\.sidebarRevealWidth) { SetAppearanceNumber(number: .sidebarRevealWidth, value: $0) }
         append(\.sidebarRevealDelay) { SetAppearanceNumber(number: .sidebarRevealDelay, value: $0) }
         append(\.sidebarSlideLength) { SetAppearanceNumber(number: .sidebarSlideLength, value: $0) }
@@ -903,6 +943,20 @@ final class BrowserDeviceAppearanceStore {
         append(\.address.color) { SetAppearanceColor(color: .addressColor, value: $0) }
         for edit in edits { _ = try? core.send(edit) }
         project(core.state.deviceAppearance)
+    }
+
+    // MARK: - Actions - Window Frame
+
+    /// How wide the frame around every page is, in points, in a window that
+    /// is in full screen when `inFullScreen`.
+    func borderWidth(inFullScreen: Bool) -> Double {
+        inFullScreen && !fullScreenMatchesWindowBorder ? fullScreenBorderWidth : windowBorderWidth
+    }
+
+    /// Whether pages run to the edges of a window that is in full screen when
+    /// `inFullScreen`.
+    func isBorderless(inFullScreen: Bool) -> Bool {
+        inFullScreen ? isFullScreenBorderless : isBorderless
     }
 
     // MARK: - Actions - Space Colors
@@ -953,6 +1007,10 @@ final class BrowserDeviceAppearanceStore {
         write(windowBorderWidth, forKey: BrowserChromeAppearancePreference.borderWidthKey, in: chrome)
         write(showsPictureInPictureBorder, forKey: Self.pictureInPictureBorderKey, in: chrome)
         write(usesSquarePictureInPictureCorners, forKey: Self.pictureInPictureSquareCornersKey, in: chrome)
+        write(
+            fullScreenMatchesWindowBorder, forKey: BrowserChromeAppearancePreference.fullScreenMatchesBorderKey,
+            in: chrome)
+        write(fullScreenBorderWidth, forKey: BrowserChromeAppearancePreference.fullScreenBorderWidthKey, in: chrome)
         write(sidebarOnRight, forKey: BrowserChromeAppearancePreference.sidebarOnRightKey, in: chrome)
         write(addressBarPlacement.name, forKey: BrowserChromeAppearancePreference.addressBarPlacementKey, in: chrome)
         write(sidebarRevealWidth, forKey: Self.sidebarRevealWidthKey, in: chrome)
@@ -991,6 +1049,16 @@ final class BrowserDeviceAppearanceStore {
     private func observeChanges() {
         tabs.changed = { [weak self] in self?.saveSoon() }
         address.changed = { [weak self] in self?.saveSoon() }
+    }
+
+    // MARK: - Mutators
+
+    /// Brings ``isFullScreenBorderless`` up to the widths and the choice
+    /// between them.
+    private func refreshFullScreenBorderless() {
+        let borderless = BrowserChromeAppearance(borderWidth: borderWidth(inFullScreen: true)).borderless
+        guard isFullScreenBorderless != borderless else { return }
+        isFullScreenBorderless = borderless
     }
 
     #if os(macOS)

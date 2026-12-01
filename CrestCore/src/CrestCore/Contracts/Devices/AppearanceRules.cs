@@ -23,6 +23,12 @@ internal sealed class AppearanceRules {
     /// 283 and 664. The core's own rule, which no platform reads.
     internal bool OffersDesktopWindowChoices { get; }
 
+    /// Whether a window in full screen frames its pages with a border of its
+    /// own, as only the Mac's windows go full screen
+    /// (BrowserChromeAppearancePersistence.swift). The core's own rule, which
+    /// no platform reads.
+    internal bool DrawsFullScreenBorder { get; }
+
     /// Whether tabs and pins wear the color treatments the person chooses:
     /// borders, the selected tab's outline, pinned fill, the selected tab's
     /// glow and the hover tint, as on the Mac and iPhone and iPad
@@ -78,7 +84,8 @@ internal sealed class AppearanceRules {
         bool stylesAddressField,
         bool offersCopyUrlButton,
         bool stylesFoldersAndGroups,
-        bool changesAppIcon) {
+        bool changesAppIcon,
+        bool drawsFullScreenBorder) {
         DrawsPreview = drawsPreview;
         OffersDesktopWindowChoices = offersDesktopWindowChoices;
         DrawsTabColorTreatments = drawsTabColorTreatments;
@@ -87,6 +94,7 @@ internal sealed class AppearanceRules {
         OffersCopyUrlButton = offersCopyUrlButton;
         StylesFoldersAndGroups = stylesFoldersAndGroups;
         ChangesAppIcon = changesAppIcon;
+        DrawsFullScreenBorder = drawsFullScreenBorder;
     }
 
     #endregion

@@ -12,7 +12,7 @@ namespace CrestCore.Native;
 public static class ContractCodec {
     /// SHA-256 of the canonical contract schema.
     public static ReadOnlySpan<byte> Fingerprint => [
-        0x03, 0x37, 0x9b, 0xe1, 0x1a, 0x6f, 0x0d, 0xd6, 0x9d, 0x84, 0xc9, 0x21, 0x86, 0xae, 0xe0, 0x1a, 0xca, 0x18, 0x8c, 0xb5, 0x37, 0x63, 0xc1, 0xec, 0xba, 0x09, 0x39, 0xd2, 0xeb, 0x36, 0x26, 0xd5
+        0xa2, 0x83, 0x47, 0x09, 0xd1, 0xcb, 0xed, 0x7e, 0xd3, 0x77, 0x69, 0xf3, 0xd7, 0x2b, 0x54, 0x40, 0x32, 0x74, 0x28, 0x59, 0x71, 0x62, 0x3f, 0x55, 0x61, 0xe4, 0x5d, 0xb6, 0xa6, 0x91, 0xde, 0x5c
     ];
 
     /// SHA-256 of the engine contract alone, which an engine binding registers with.
@@ -14516,6 +14516,8 @@ public static class ContractCodec {
             reader.ReadBool(),
             reader.ReadBool(),
             reader.ReadDouble(),
+            reader.ReadBool(),
+            reader.ReadDouble(),
             reader.ReadDouble(),
             ReadSidebarSpacing(reader),
             ReadPinLayout(reader),
@@ -14559,6 +14561,8 @@ public static class ContractCodec {
         writer.WriteDouble(value.SidebarSlideLength);
         writer.WriteBool(value.RevealsSidebarInFullScreen);
         writer.WriteBool(value.RevealsSidebarOnSpaceShortcut);
+        writer.WriteBool(value.FullScreenMatchesWindowBorder);
+        writer.WriteDouble(value.FullScreenBorderWidth);
         writer.WriteBool(value.AnimatesSpacePages);
         writer.WriteDouble(value.CornerRadius);
         writer.WriteDouble(value.TabSize);
@@ -14610,6 +14614,8 @@ public static class ContractCodec {
             reader.ReadBool(),
             reader.ReadBool(),
             reader.ReadDouble(),
+            reader.ReadBool(),
+            reader.ReadDouble(),
             reader.ReadDouble(),
             ReadSidebarSpacing(reader),
             ReadPinLayout(reader),
@@ -14647,6 +14653,8 @@ public static class ContractCodec {
         writer.WriteDouble(value.SidebarSlideLength);
         writer.WriteBool(value.RevealsSidebarInFullScreen);
         writer.WriteBool(value.RevealsSidebarOnSpaceShortcut);
+        writer.WriteBool(value.FullScreenMatchesWindowBorder);
+        writer.WriteDouble(value.FullScreenBorderWidth);
         writer.WriteBool(value.AnimatesSpacePages);
         writer.WriteDouble(value.CornerRadius);
         writer.WriteDouble(value.TabSize);
