@@ -23,6 +23,12 @@ public sealed class AppearanceNumber {
         standard: 8, read: appearance => appearance.WindowBorderWidth,
         setting: (appearance, value) => appearance with { WindowBorderWidth = value });
 
+    /// How wide the frame around every page is in a full-screen window that
+    /// has its own border, in points; zero runs pages to the screen's edges.
+    public static readonly AppearanceNumber FullScreenBorderWidth = new(name: "fullScreenBorderWidth", minimum: 0, maximum: 10,
+        step: null, standard: 0, read: appearance => appearance.FullScreenBorderWidth,
+        setting: (appearance, value) => appearance with { FullScreenBorderWidth = value });
+
     /// How far a dark appearance dims each Space's colors toward charcoal,
     /// from none to all the way.
     public static readonly AppearanceNumber DarkSpaceDimming = new(name: "darkSpaceDimming", minimum: 0, maximum: 1, step: null,
@@ -114,7 +120,7 @@ public sealed class AppearanceNumber {
     public static IReadOnlyList<AppearanceNumber> All { get; } = [
         CornerRadius, WindowBorderWidth, DarkSpaceDimming, SidebarRevealWidth, SidebarRevealDelay, SidebarSlideLength, TabSize,
         SpaceIconScale, PeekSize, PeekOpenLength, SelectedTabOpacity, PinFill, PinGlow, HoverFill, AddressFill, AddressBorder,
-        SpaceManagerOpenLength
+        SpaceManagerOpenLength, FullScreenBorderWidth
     ];
 
     #endregion

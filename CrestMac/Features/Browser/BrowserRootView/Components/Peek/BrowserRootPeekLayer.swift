@@ -10,6 +10,7 @@ struct BrowserRootPeekLayer: View {
     /// edge.
     let docked: Bool
     @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.browserWindowIsFullScreen) private var isWindowFullScreen
 
     // MARK: - Actions - Drawing
 
@@ -31,8 +32,10 @@ struct BrowserRootPeekLayer: View {
                     reservedLeadingWidth: 0,
                     layoutDirection: layoutDirection,
                     spaceAccess: model.spaceAccess,
-                    frameInsets: BrowserChromeAppearance.device(windowCornerRadius: nil)
-                        .pageInsets(docked: docked, direction: layoutDirection),
+                    frameInsets: BrowserChromeAppearance.device(
+                        windowCornerRadius: nil, isFullScreen: isWindowFullScreen
+                    )
+                    .pageInsets(docked: docked, direction: layoutDirection),
                     // A top bar that hides comes out over the page, so the card's
                     // controls stand below its place, whether or not it shows.
                     reservedTopHeight: model.windowPlan.top.map { $0.hides ? $0.height : 0 } ?? 0,

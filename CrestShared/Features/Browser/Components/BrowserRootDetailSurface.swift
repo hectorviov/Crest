@@ -17,6 +17,7 @@ import SwiftUI
 struct BrowserRootDetailSurface<Content: View>: View {
     @Environment(\.browserWindowCornerRadius) private var windowCornerRadius
     @Environment(\.browserSidebarEdge) private var sidebarEdge
+    @Environment(\.browserWindowIsFullScreen) private var isWindowFullScreen
     @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.browserBorderlessPageCornerRadius) private var borderlessCornerRadius
@@ -41,7 +42,9 @@ struct BrowserRootDetailSurface<Content: View>: View {
     /// What glides the page instead, where its host moves it outside SwiftUI.
     @Environment(\.browserPageTopGlide) private var topGlide
 
-    private var appearance: BrowserChromeAppearance { .device(windowCornerRadius: windowCornerRadius) }
+    private var appearance: BrowserChromeAppearance {
+        .device(windowCornerRadius: windowCornerRadius, isFullScreen: isWindowFullScreen)
+    }
 
     var body: some View {
         let insets =

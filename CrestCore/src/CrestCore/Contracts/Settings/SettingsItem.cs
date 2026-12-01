@@ -371,6 +371,12 @@ public sealed class SettingsItem {
     public static readonly SettingsItem RevealsSidebarOnSpaceShortcut = new(name: "revealsSidebarOnSpaceShortcut",
         title: "Show sidebar when switching Spaces with shortcuts", accessibilityIdentifier: "sidebar-space-shortcut-reveal");
 
+    public static readonly SettingsItem FullScreenMatchesWindowBorder = new(name: "fullScreenMatchesWindowBorder",
+        title: "Same border in full screen", accessibilityIdentifier: "fullscreen-matches-window-border");
+
+    public static readonly SettingsItem FullScreenBorderWidth = new(name: "fullScreenBorderWidth", title: "Full-screen border",
+        accessibilityIdentifier: "fullscreen-border-width");
+
     /// The zoom every page starts at.
     public static readonly SettingsItem DefaultPageZoom = new(name: "defaultPageZoom", title: "Default page zoom",
         accessibilityIdentifier: "default-page-zoom-slider");
@@ -637,7 +643,7 @@ public sealed class SettingsItem {
         ResetSitePermissions, WebsiteData, ClearBrowsingData, ShowsNowPlaying, AnimatesTabSelection,
         LinkTabPosition, FillsClosedDisplay, ShowsClockOnClosedDisplay, HidesBarWhileScrolling, CardsTakeFoldedHalf,
         WindowLayout, HidesTitleBar, PausesVideoOnPictureInPictureClose, ReopensLoadedTabs,
-        OpensReleaseNotesAfterUpdate
+        OpensReleaseNotesAfterUpdate, FullScreenMatchesWindowBorder, FullScreenBorderWidth
     ];
 
     #endregion

@@ -9,6 +9,10 @@ internal sealed class AppearanceRules {
     /// area, delay, slide time and full-screen hover.
     internal bool OffersDesktopWindowChoices { get; }
 
+    /// Whether a window in full screen frames its pages with a border of its
+    /// own, as only the Mac's windows go full screen.
+    internal bool DrawsFullScreenBorder { get; }
+
     /// Whether the desktop address field can offer a button that copies its address.
     internal bool OffersCopyUrlButton { get; }
 
@@ -25,10 +29,12 @@ internal sealed class AppearanceRules {
     internal AppearanceRules(
         bool offersDesktopWindowChoices,
         bool offersCopyUrlButton,
-        bool changesAppIcon) {
+        bool changesAppIcon,
+        bool drawsFullScreenBorder) {
         OffersDesktopWindowChoices = offersDesktopWindowChoices;
         OffersCopyUrlButton = offersCopyUrlButton;
         ChangesAppIcon = changesAppIcon;
+        DrawsFullScreenBorder = drawsFullScreenBorder;
     }
 
     #endregion

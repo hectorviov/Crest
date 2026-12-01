@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// Supplies the window's own corner, and where its own buttons are centred, at
-/// the scene boundary. The device's border and sidebar side reach the views
-/// that draw them from ``BrowserDeviceAppearanceStore``, so changing them never
-/// changes a window's environment.
+/// Supplies the window's own corner, where its own buttons are centred, and
+/// whether it is in full screen, at the scene boundary. The device's border and
+/// sidebar side reach the views that draw them from
+/// ``BrowserDeviceAppearanceStore``, so changing them never changes a window's
+/// environment.
 struct BrowserChromeAppearancePersistence: ViewModifier {
     /// The corner radius of the window this scene fills, which the page frame
     /// follows on Mac.
@@ -17,6 +18,7 @@ struct BrowserChromeAppearancePersistence: ViewModifier {
         content
             .environment(\.browserWindowCornerRadius, isWindowFullScreen ? nil : windowCornerRadius)
             .environment(\.browserWindowControlsCenterY, isWindowFullScreen ? nil : windowControlsCenterY)
+            .environment(\.browserWindowIsFullScreen, isWindowFullScreen)
             #if os(macOS)
                 .readsWindowCornerRadius { radius in
                     windowCornerRadius = radius

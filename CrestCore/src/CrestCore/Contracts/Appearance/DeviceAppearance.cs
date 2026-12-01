@@ -1,7 +1,9 @@
 namespace CrestCore.Contracts;
 
 /// How Crest looks on this device, on every Space and window. The device
-/// store keeps it and never syncs it.
+/// store keeps it and never syncs it. A full-screen window frames its pages with
+/// `WindowBorderWidth` while `FullScreenMatchesWindowBorder` holds, and with
+/// `FullScreenBorderWidth` otherwise.
 ///
 /// Every number is held to the range and step its `AppearanceNumber` gives
 /// whenever a value arrives, so a published appearance never holds one out of
@@ -23,7 +25,8 @@ namespace CrestCore.Contracts;
 public sealed record DeviceAppearance(AppearanceMode Mode, SurfaceMaterial SurfaceMaterial, SurfaceTone SurfaceTone,
     double DarkSpaceDimming, double WindowBorderWidth, bool SidebarOnRight, AddressBarPlacement AddressBarPlacement,
     double SidebarRevealWidth, double SidebarRevealDelay, double SidebarSlideLength, bool RevealsSidebarInFullScreen,
-    bool RevealsSidebarOnSpaceShortcut, bool AnimatesSpacePages, bool AnimatesTabSelection, double CornerRadius, double TabSize,
+    bool RevealsSidebarOnSpaceShortcut, bool FullScreenMatchesWindowBorder, double FullScreenBorderWidth, bool AnimatesSpacePages,
+    bool AnimatesTabSelection, double CornerRadius, double TabSize,
     SidebarSpacing SidebarSpacing, PinLayout PinLayout, bool PinsFillRow, SpaceIconDisplay? SpaceIcons, SpaceIconSizing SpaceIconSizing,
     double SpaceIconScale, double PeekSize, double PeekOpenLength, bool ShowsPictureInPictureBorder,
     bool UsesSquarePictureInPictureCorners, bool AllowsFloatingSidebar, bool PreviewsTabsOnHover, bool PreviewsFoldersOnHover,
@@ -42,7 +45,8 @@ public sealed record DeviceAppearance(AppearanceMode Mode, SurfaceMaterial Surfa
         AppearanceNumber.DarkSpaceDimming.Standard, AppearanceNumber.WindowBorderWidth.Standard, AppearanceSwitch.SidebarOnRight.Standard,
         AddressBarPlacement.Sidebar, AppearanceNumber.SidebarRevealWidth.Standard, AppearanceNumber.SidebarRevealDelay.Standard,
         AppearanceNumber.SidebarSlideLength.Standard, AppearanceSwitch.RevealsSidebarInFullScreen.Standard,
-        AppearanceSwitch.RevealsSidebarOnSpaceShortcut.Standard, AppearanceSwitch.AnimatesSpacePages.Standard,
+        AppearanceSwitch.RevealsSidebarOnSpaceShortcut.Standard, AppearanceSwitch.FullScreenMatchesWindowBorder.Standard,
+        AppearanceNumber.FullScreenBorderWidth.Standard, AppearanceSwitch.AnimatesSpacePages.Standard,
         AppearanceSwitch.AnimatesTabSelection.Standard, AppearanceNumber.CornerRadius.Standard, AppearanceNumber.TabSize.Standard,
         SidebarSpacing.Standard, PinLayout.Balanced, AppearanceSwitch.PinsFillRow.Standard, SpaceIcons: null, SpaceIconSizing.Automatic,
         AppearanceNumber.SpaceIconScale.Standard, AppearanceNumber.PeekSize.Standard, AppearanceNumber.PeekOpenLength.Standard,
@@ -76,6 +80,15 @@ public sealed record DeviceAppearance(AppearanceMode Mode, SurfaceMaterial Surfa
     /// Whether pages run to the window's edges, with no border around them.
     [Resolved]
     public bool IsBorderless => WindowBorderWidth == 0;
+
+    /// How wide the frame around every page is in a full-screen window: the
+    /// window's own border while full screen matches it, its own otherwise.
+    [Resolved]
+    public double ShownFullScreenBorderWidth => FullScreenMatchesWindowBorder ? WindowBorderWidth : FullScreenBorderWidth;
+
+    /// Whether pages run to the edges of a full-screen window.
+    [Resolved]
+    public bool IsFullScreenBorderless => ShownFullScreenBorderWidth == 0;
 
     /// How the Space switcher shows Spaces: as the person chose, or as icons
     /// until they choose.

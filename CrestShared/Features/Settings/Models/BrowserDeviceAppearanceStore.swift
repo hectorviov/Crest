@@ -53,6 +53,18 @@ final class BrowserDeviceAppearanceStore {
             cornerRadius: appearance.usesSquarePictureInPictureCorners ? 0 : CrestRadius.control)
     }
 
+    /// How wide the frame around every page is, in points, in a window that
+    /// is in full screen when `inFullScreen`.
+    func borderWidth(inFullScreen: Bool) -> Double {
+        inFullScreen ? appearance.shownFullScreenBorderWidth : appearance.windowBorderWidth
+    }
+
+    /// Whether pages run to the edges of a window that is in full screen when
+    /// `inFullScreen`.
+    func isBorderless(inFullScreen: Bool) -> Bool {
+        inFullScreen ? appearance.isFullScreenBorderless : appearance.isBorderless
+    }
+
     subscript<Value>(dynamicMember choice: KeyPath<DeviceAppearanceModel, Value>) -> Value {
         appearance[keyPath: choice]
     }

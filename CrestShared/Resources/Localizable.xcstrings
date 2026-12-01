@@ -6964,6 +6964,9 @@
     "Full URL" : {
 
     },
+    "Full-screen border" : {
+
+    },
     "General" : {
       "localizations" : {
         "ar" : {
@@ -12514,6 +12517,9 @@
           }
         }
       }
+    },
+    "Same border in full screen" : {
+
     },
     "Sample page" : {
 
