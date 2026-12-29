@@ -52,6 +52,7 @@ Type arithmetic such as `24 * 7` to see the answer; **Return** copies it.
 - **Up** and **Down** arrows, or **Control-N** and **Control-P**, move the selection; **Option-Up** and **Option-Down** jump between sections.
 - **Tab** chooses the provider whose shortcut you typed, accepts a completion, or moves to the next result. **Shift-Tab** moves back.
 - **Return** runs the selected result. Hold **Command** to open it in a background tab, **Shift-Command** for a new tab, **Shift** for Split View, or **Option** for a Quick Window; the selected row shows where it will open while you hold the keys.
+- On the Mac, type a name such as `gmail` and press **Control-Return** to open `gmail.com`.
 - **Shift-Delete** on a history result removes it from history, and on a result the palette learned, forgets it.
 - **Escape** leaves a provider or scope, then rejects a completion, then closes the palette.
 

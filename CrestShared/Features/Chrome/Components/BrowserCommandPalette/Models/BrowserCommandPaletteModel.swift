@@ -440,6 +440,36 @@ final class BrowserCommandPaletteModel {
         if needsRefresh { refreshRankedResults() }
     }
 
+    /// Control-Return opens `name.com` for a typed `name`: the field takes the
+    /// whole address and the row that opens it runs. Other text runs as with
+    /// Return.
+    func pressDotComReturn(locationOnly: Bool = false) {
+        guard canAct else { return refuseUnavailable() }
+        let name = query.trimmingCharacters(in: .whitespaces)
+        let isName = !name.isEmpty && name.allSatisfy { $0.isLetter || $0.isNumber || $0 == "-" }
+        guard isName, isUnscoped, !completionEditing.isComposing else {
+            return pressReturn(locationOnly: locationOnly)
+        }
+        let address = "\(name).com"
+        dropWaitingKey()
+        invalidateURLCompletion()
+        query = address
+        selectedResultIndex = 0
+        let wasInstalling = installsRankedEntry
+        installsRankedEntry = true
+        replaceText?(address)
+        installsRankedEntry = wasInstalling
+        completionEditing.reject()
+        requestAnswer()
+        waitForAnswer(picks: true) { [weak self] in
+            guard let self else { return }
+            // A tab or page the palette ranks higher for this text must not
+            // take the place of the address itself.
+            if let typed = items.firstIndex(where: { $0.row.kind == .openAddress }) { selectedResultIndex = typed }
+            activateSelectedResult(modifiers: [])
+        }
+    }
+
     /// Down moves to the next row, once the answer to what was typed arrived.
     func pressDown() {
         waitForAnswer { [weak self] in self?.moveSelection(by: 1) }

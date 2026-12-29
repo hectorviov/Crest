@@ -167,6 +167,7 @@ struct BrowserPlatformCommandPaletteField: NSViewRepresentable {
         /// While the field edits, a held modifier key shows where Return
         /// opens the selected row, and Return with Command, Shift or Option
         /// opens it there; AppKit sends Command-Return to the menus otherwise.
+        /// Control-Return opens the typed name's `.com` address.
         private func watchKeys() {
             guard keyMonitor == nil else { return }
             keyMonitor = NSEvent.addLocalMonitorForEvents(matching: [.flagsChanged, .keyDown]) { [weak self] event in
@@ -179,10 +180,14 @@ struct BrowserPlatformCommandPaletteField: NSViewRepresentable {
                 model.updateHeldModifiers(EventModifiers(event.modifierFlags))
                 guard event.type == .keyDown,
                     BrowserShortcutHardwareKeyCode(rawValue: event.keyCode).map(Self.returnKeys.contains) == true,
-                    !event.modifierFlags.intersection([.command, .shift, .option]).isEmpty,
+                    !event.modifierFlags.intersection([.command, .shift, .option, .control]).isEmpty,
                     (editor as? NSTextView)?.hasMarkedText() != true
                 else { return event }
-                model.pressReturn(modifiers: EventModifiers(event.modifierFlags), locationOnly: hidesResults)
+                if event.modifierFlags.intersection([.command, .shift, .option, .control]) == .control {
+                    model.pressDotComReturn(locationOnly: hidesResults)
+                } else {
+                    model.pressReturn(modifiers: EventModifiers(event.modifierFlags), locationOnly: hidesResults)
+                }
                 return nil
             }
         }
